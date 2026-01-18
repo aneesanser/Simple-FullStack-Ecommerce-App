@@ -1,39 +1,68 @@
-# Nexus E-Commerce App
+# Nexus E-Commerce App 🚀
 
-## Setup
+A modern, scalable full-stack e-commerce platform built with Next.js, Node.js, and PostgreSQL.
+
+## ✨ Features
+
+- **Frontend**: Next.js 15, React, Tailwind CSS, React Query
+- **Backend**: Node.js, Express, TypeScript
+- **Database**: PostgreSQL
+- **Containerization**: Docker & Docker Compose
+- **Authentication**: JWT-based auth with protected routes
+- **Image Uploads**: Integrated product image management
+
+## 🛠️ Project Structure
+
+```text
+.
+├── client/           # Next.js frontend
+├── server/           # Node.js backend
+├── docker-compose.yml # Docker configuration
+└── README.md         # This file
+```
+
+## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js
-- Docker (Ensure Docker Desktop is running)
 
-### Database & Backend
-1. Make sure Docker Desktop is open and running.
-2. In the root directory, run:
+- [Node.js](https://nodejs.org/) (v18+)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (running)
+
+### Installation & Setup
+
+1. **Clone the repository** (if you've already added the remote):
+   ```bash
+   git clone <your-repo-url>
+   cd e-commerce-app
+   ```
+
+2. **Start the Database & Backend**:
+   Run the following in the root directory:
    ```bash
    docker-compose up -d
    ```
-   This will start the PostgreSQL database and the Backend server.
-   
-   *Alternative (Run Backend Locally):*
-   - Ensure Postgres is running locally on port 5432.
-   - `cd server`
-   - `npm install`
-   - `npm run dev`
+   This will spin up the PostgreSQL database and the Express server.
 
-### Frontend
-1. Open a new terminal.
-2. Navigate to the client:
+3. **Start the Frontend**:
    ```bash
    cd client
-   ```
-3. Run the development server:
-   ```bash
+   npm install
    npm run dev
    ```
-4. Open [http://localhost:3000](http://localhost:3000).
+   The app will be available at [http://localhost:3000](http://localhost:3000).
 
-### Default Credentials
-- **Username:** `admin`
-- **Password:** `password123`
+## 🔑 Default Credentials
 
-The database will be automatically initialized with this user when the server starts successfully.
+- **Username**: `admin`
+- **Password**: `password123`
+
+The database initializes with this user automatically on first run.
+
+## 📦 Tech Stack
+
+- **UI Framework**: [Next.js](https://nextjs.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **State Management**: [React Query](https://tanstack.com/query)
+- **API**: Express.js
+- **Database**: PostgreSQL with `pg`
+- **DevOps**: Docker
