@@ -1,0 +1,34 @@
+import React from 'react';
+import { cn } from '@/lib/utils';
+
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+    variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+    size?: 'sm' | 'md' | 'lg';
+    fullWidth?: boolean;
+}
+
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+    ({ className, variant = 'primary', size = 'md', fullWidth, ...props }, ref) => {
+        return (
+            <button
+                ref={ref}
+                className={cn(
+                    'inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed',
+                    {
+                        'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500': variant === 'primary',
+                        'bg-slate-100 text-slate-900 hover:bg-slate-200 focus:ring-slate-500': variant === 'secondary',
+                        'bg-transparent hover:bg-slate-100 text-slate-700': variant === 'ghost',
+                        'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500': variant === 'danger',
+                        'h-9 px-4 text-sm': size === 'sm',
+                        'h-11 px-6 text-base': size === 'md',
+                        'h-14 px-8 text-lg': size === 'lg',
+                        'w-full': fullWidth,
+                    },
+                    className
+                )}
+                {...props}
+            />
+        );
+    }
+);
+Button.displayName = 'Button';
